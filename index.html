@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Playhouse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Varela+Round&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .playhouse-container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .playhouse-header {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .playhouse-header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-family: 'Varela Round', sans-serif;
+        }
+
+        .playhouse-header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .room-selector {
+            display: flex;
+            gap: 15px;
+            padding: 30px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .room-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .room-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .room-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .room-content {
+            padding: 40px;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .room {
+            display: none;
+        }
+
+        .room.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .room h2 {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-family: 'Varela Round', sans-serif;
+        }
+
+        .room p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .room-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .item {
+            background: linear-gradient(135deg, #ffd89b 0%, #fff5e6 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .item-emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .interaction {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #333;
+            font-size: 1em;
+            line-height: 1.6;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .decoration {
+            font-size: 4em;
+            position: absolute;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .decoration.top-left {
+            top: 20px;
+            left: 20px;
+        }
+
+        .decoration.top-right {
+            top: 20px;
+            right: 20px;
+        }
+
+        .decoration.bottom-right {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .room-content > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .character {
+            display: inline-block;
+            font-size: 2.5em;
+            margin: 10px 5px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 600px) {
+            .playhouse-header h1 {
+                font-size: 2em;
+            }
+
+            .room-selector {
+                gap: 10px;
+            }
+
+            .room-btn {
+                padding: 12px 18px;
+                font-size: 0.9em;
+            }
+
+            .room-items {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .decoration {
+                font-size: 2.5em;
+            }
+        }
+
+        .bio {
+            background: #fff5e6;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ffd89b;
+            font-size: 0.95em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="playhouse-container">
+        <div class="playhouse-header">
+            <h1>🏠 Welcome to the Playhouse!</h1>
+            <p>Explore different rooms and meet the characters</p>
+        </div>
+
+        <div class="room-selector">
+            <button class="room-btn active" data-room="living-room">🛋️ Living Room</button>
+            <button class="room-btn" data-room="kitchen">🍳 Kitchen</button>
+            <button class="room-btn" data-room="bedroom">🛏️ Bedroom</button>
+            <button class="room-btn" data-room="playground">🎪 Playground</button>
+            <button class="room-btn" data-room="library">📚 Library</button>
+        </div>
+
+        <div class="room-content">
+            <div class="decoration top-left">🎨</div>
+            <div class="decoration top-right">🎭</div>
+            <div class="decoration bottom-right">🎪</div>
+
+            <!-- Living Room -->
+            <div class="room active" id="living-room">
+                <h2>Living Room 🛋️</h2>
+                <p>Welcome to the cozy heart of the playhouse! This is where everyone gathers to relax, watch movies, and enjoy quality time together.</p>
+
+                <div class="bio">
+                    <strong>💫 Fun Fact:</strong> This room has hosted countless pillow fights, movie marathons, and friendship circles!
+                </div>
+
+                <h3 style="color: #667eea; margin: 25px 0 15px 0;">Things to interact with:</h3>
+                <div class="room-items">
+                    <div class="item" onclick="showInteraction('You bounce on the plush sofa cushions! They're so springy and comfortable—perfect for naps or reading.', 'living-room')">
+                        <span class="item-emoji">🛋️</span>
+                        <div class="item-name">Cozy Sofa</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('The TV is playing cartoons! You find the remote and change the channel to your favorite show. Popcorn would be perfect right now!', 'living-room')">
+                        <span class="item-emoji">📺</span>
+                        <div class="item-name">Television</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You curl up on the warm, fluffy rug and look out the window. The afternoon sun feels so nice!', 'living-room')">
+                        <span class="item-emoji">🔥</span>
+                        <div class="item-name">Fireplace</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('The bookshelf is filled with colorful storybooks. You pick one up and start reading about magical adventures.', 'living-room')">
+                        <span class="item-emoji">📖</span>
+                        <div class="item-name">Bookshelf</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kitchen -->
+            <div class="room" id="kitchen">
+                <h2>Kitchen 🍳</h2>
+                <p>The heart of delicious treats! This kitchen is where magical recipes come to life and snack breaks happen.</p>
+
+                <div class="bio">
+                    <strong>🍪 Fun Fact:</strong> The kitchen is famous for its chocolate chip cookies and freshly made lemonade!
+                </div>
+
+                <h3 style="color: #667eea; margin: 25px 0 15px 0;">Things to interact with:</h3>
+                <div class="room-items">
+                    <div class="item" onclick="showInteraction('You open the fridge and grab some cold milk. The shelves are stocked with snacks and leftovers from lunch.', 'kitchen')">
+                        <span class="item-emoji">🧊</span>
+                        <div class="item-name">Refrigerator</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('Time to bake! You preheat the oven and get ready to make some yummy cookies. The warm smell of baking fills the air.', 'kitchen')">
+                        <span class="item-emoji">🍪</span>
+                        <div class="item-name">Oven</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You mix ingredients in a large bowl, making a delicious cake batter. Splashes of flour get on your nose!', 'kitchen')">
+                        <span class="item-emoji">🥣</span>
+                        <div class="item-name">Mixing Bowl</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You make fresh lemonade by squeezing lemons and adding just the right amount of sugar. It\\'s refreshingly delicious!', 'kitchen')">
+                        <span class="item-emoji">🍋</span>
+                        <div class="item-name">Lemonade Stand</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bedroom -->
+            <div class="room" id="bedroom">
+                <h2>Bedroom 🛏️</h2>
+                <p>A peaceful retreat filled with dreams and imagination. Soft pillows, cozy blankets, and starlit skies await you here.</p>
+
+                <div class="bio">
+                    <strong>⭐ Fun Fact:</strong> The glow-in-the-dark stars on the ceiling create a magical nighttime experience!
+                </div>
+
+                <h3 style="color: #667eea; margin: 25px 0 15px 0;">Things to interact with:</h3>
+                <div class="room-items">
+                    <div class="item" onclick="showInteraction('You sink into the soft, fluffy bed and pull the cozy quilt up to your chin. Perfect for afternoon naps or bedtime stories!', 'bedroom')">
+                        <span class="item-emoji">🛏️</span>
+                        <div class="item-name">Comfy Bed</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You look at the ceiling and watch the glow-in-the-dark stars twinkle. They remind you of all the wishes you\\'ve made.', 'bedroom')">
+                        <span class="item-emoji">⭐</span>
+                        <div class="item-name">Starry Ceiling</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You open the toy chest and find all your favorite toys inside! Each one holds precious memories of playtime.', 'bedroom')">
+                        <span class="item-emoji">🧸</span>
+                        <div class="item-name">Toy Chest</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You look in the mirror and smile at your reflection. The lamp casts a soft, warm glow in the room.', 'bedroom')">
+                        <span class="item-emoji">🪞</span>
+                        <div class="item-name">Mirror & Lamp</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playground -->
+            <div class="room" id="playground">
+                <h2>Playground 🎪</h2>
+                <p>Adventure awaits at the playground! Swing high into the sky, slide down with a laugh, and make new friends!</p>
+
+                <div class="bio">
+                    <strong>🎉 Fun Fact:</strong> The playground hosts epic games of tag, hide-and-seek championships, and friendship celebrations!
+                </div>
+
+                <h3 style="color: #667eea; margin: 25px 0 15px 0;">Things to interact with:</h3>
+                <div class="room-items">
+                    <div class="item" onclick="showInteraction('You swing higher and higher, feeling the wind in your hair. For a moment, you feel like you\\'re flying!', 'playground')">
+                        <span class="item-emoji">🎪</span>
+                        <div class="item-name">Swing Set</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('Wheeeee! You slide down at top speed, laughing all the way. The slide is smooth and fun!', 'playground')">
+                        <span class="item-emoji">🛝</span>
+                        <div class="item-name">Slide</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You climb to the top of the jungle gym, feeling brave and adventurous. What a great view from up here!', 'playground')">
+                        <span class="item-emoji">🧗</span>
+                        <div class="item-name">Jungle Gym</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You're on first! The bases are loaded and you've got this. Crack! You hit it out of the park!', 'playground')">
+                        <span class="item-emoji">⚾</span>
+                        <div class="item-name">Baseball Game</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library -->
+            <div class="room" id="library">
+                <h2>Library 📚</h2>
+                <p>A magical place filled with endless stories and knowledge. Every book is a door to a new world waiting to be explored.</p>
+
+                <div class="bio">
+                    <strong>📖 Fun Fact:</strong> This library has books about everything—from dragons and wizards to space adventures and friendly animals!
+                </div>
+
+                <h3 style="color: #667eea; margin: 25px 0 15px 0;">Things to interact with:</h3>
+                <div class="room-items">
+                    <div class="item" onclick="showInteraction('You pick up a book about dragons and get lost in the adventure. You can almost hear them roar!', 'library')">
+                        <span class="item-emoji">🐉</span>
+                        <div class="item-name">Adventure Books</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You find a book about space and imagine exploring distant planets and galaxies. The universe is so big and beautiful!', 'library')">
+                        <span class="item-emoji">🚀</span>
+                        <div class="item-name">Space Books</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You're reading a sweet story about friendly animals in the forest. It makes you smile and feel warm inside.', 'library')">
+                        <span class="item-emoji">🦊</span>
+                        <div class="item-name">Animal Tales</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You discover a cozy reading nook with soft pillows. This is the perfect spot to settle in with your favorite book!', 'library')">
+                        <span class="item-emoji">🛋️</span>
+                        <div class="item-name">Reading Nook</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const roomBtns = document.querySelectorAll('.room-btn');
+        const rooms = document.querySelectorAll('.room');
+
+        roomBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const roomId = btn.getAttribute('data-room');
+                switchRoom(roomId);
+            });
+        });
+
+        function switchRoom(roomId) {
+            // Update buttons
+            roomBtns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-room="${roomId}"]`).classList.add('active');
+
+            // Update rooms
+            rooms.forEach(room => room.classList.remove('active'));
+            document.getElementById(roomId).classList.add('active');
+
+            // Remove any existing interactions
+            const existingInteractions = document.querySelectorAll('.interaction');
+            existingInteractions.forEach(el => el.remove());
+        }
+
+        function showInteraction(message, roomId) {
+            // Remove previous interactions
+            const existingInteraction = document.querySelector(`#${roomId} .interaction`);
+            if (existingInteraction) {
+                existingInteraction.remove();
+            }
+
+            // Create new interaction box
+            const interactionDiv = document.createElement('div');
+            interactionDiv.className = 'interaction';
+            interactionDiv.innerHTML = `<strong>✨ You:</strong> ${message}`;
+
+            // Append to current room
+            const currentRoom = document.getElementById(roomId);
+            currentRoom.appendChild(interactionDiv);
+
+            // Scroll into view
+            interactionDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
