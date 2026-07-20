@@ -259,7 +259,8 @@
         </div>
 
         <div class="room-selector">
-            <button class="room-btn active" data-room="living-room">🛋️ Living Room</button>
+            <button class="room-btn active" data-room="exterior">🏡 Exterior</button>
+            <button class="room-btn" data-room="living-room">🛋️ Living Room</button>
             <button class="room-btn" data-room="kitchen">🍳 Kitchen</button>
             <button class="room-btn" data-room="bedroom">🛏️ Bedroom</button>
             <button class="room-btn" data-room="playground">🎪 Playground</button>
@@ -270,6 +271,64 @@
             <div class="decoration top-left">🎨</div>
             <div class="decoration top-right">🎭</div>
             <div class="decoration bottom-right">🎪</div>
+
+            <!-- Exterior -->
+            <div class="room active" id="exterior">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div style="font-size: 6em; margin: 20px 0;">
+                        🏠
+                    </div>
+                    <h2 style="margin-bottom: 10px;">The Playhouse</h2>
+                    <p style="font-size: 1.2em; color: #764ba2; margin-bottom: 20px;">A whimsical home filled with wonder and adventure</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%); padding: 30px; border-radius: 15px; margin: 20px 0; border: 3px solid #ffd89b;">
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #555;">
+                        Welcome to our charming playhouse! Built with love and imagination, this cozy abode sits nestled in a sunny garden with tall trees, colorful flowers, and the most delightful features you could imagine. The house glows warmly in the afternoon light, its cheerful exterior inviting adventurers of all ages to explore what lies inside.
+                    </p>
+                </div>
+
+                <h3 style="color: #667eea; margin: 30px 0 20px 0; font-size: 1.3em;">✨ Explore the Outside:</h3>
+                <div class="room-items">
+                    <div class="item" onclick="showInteraction('You walk around the playhouse and admire its charming architecture. The walls are painted in cheerful pastels, and vines with tiny flowers climb up the sides. It\\'s picture-perfect!', 'exterior')">
+                        <span class="item-emoji">🏠</span>
+                        <div class="item-name">Front Entrance</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('The garden is bursting with color! Rainbow flowers bloom everywhere, butterflies dance between petals, and the sweet smell of roses fills the air.', 'exterior')">
+                        <span class="item-emoji">🌸</span>
+                        <div class="item-name">Garden</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('You look up at the tall oak and maple trees. Their branches create a canopy of leaves that rustle gently in the breeze. A perfect climbing spot!', 'exterior')">
+                        <span class="item-emoji">🌳</span>
+                        <div class="item-name">Tree Canopy</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('A winding stone path leads from the front door through the garden. Each stepping stone is smooth and inviting, perfect for imaginary journeys.', 'exterior')">
+                        <span class="item-emoji">🛤️</span>
+                        <div class="item-name">Stone Path</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('A small pond sparkles in the sunlight, filled with lily pads and koi fish. You watch the water ripple as dragonflies zip across the surface.', 'exterior')">
+                        <span class="item-emoji">💎</span>
+                        <div class="item-name">Pond & Lilies</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('A rustic wooden gate decorated with vines and a welcome sign marks the entrance to the property. It creaks charmingly as you push it open.', 'exterior')">
+                        <span class="item-emoji">🚪</span>
+                        <div class="item-name">Welcome Gate</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('A painted sign hanging from the gate reads \"The Playhouse\" in cheerful letters. Underneath, it says \"Adventure Awaits.\" You smile at the invitation.', 'exterior')">
+                        <span class="item-emoji">🪧</span>
+                        <div class="item-name">Welcome Sign</div>
+                    </div>
+                    <div class="item" onclick="showInteraction('The roof has a charming weathervane shaped like a rooster, and small windows peek out from the second story. The chimney has a family of birds nesting in it!', 'exterior')">
+                        <span class="item-emoji">🐦</span>
+                        <div class="item-name">Roof & Chimney</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center; padding: 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+                    <p style="font-size: 1.1em; margin-bottom: 15px;"><strong>Ready to venture inside?</strong></p>
+                    <p style="opacity: 0.95;">Click on the room buttons above to explore the magical interiors of the playhouse!</p>
+                </div>
+            </div>
 
             <!-- Living Room -->
             <div class="room active" id="living-room">
